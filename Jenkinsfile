@@ -1,21 +1,41 @@
 pipeline {
   agent any
+  
+  environment{
+    IMAGE_NAME='my-web-app'
+    IMAGE_TAG="build-${BUILD_NUMBER}"
+  }
+    
 
   stages {
-    stage('Build'){
+    stage('Checkout'){
       steps{
-        echo 'Starting application builds...'
-        sh 'ls -la'
-        echo 'Build completed!'
+        echo 'Checking the source code..'
+        checkout scm
       }
     }
     
-    stage('Test') {
-      steps { 
-        echo 'Testing application...'
-        sh 'test -f index.html'
-        echo 'Test passed! index.html exists.'
+    stage('Build Docker Image'){
+      steps{
+        echo 'Building Docker Image'
+        sh  'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
       }
+    }
+    
+    stage('Test Docker Image') {
+      steps { 
+        echo 'Testing Docker Image...'
+        sh 'docker image inspect ${IMAGE_NAME}:${IMAGE_TAG} > /dev/null'
+        echo 'Docker Image build Successfully!'
+      }
+    }
+  }
+  post {
+    success {
+      echo 'Docker CI Pipeline completed successfully'
+    }
+    failure {
+      echo 'Docker CI pipeline failed'
     }
   }
 }
