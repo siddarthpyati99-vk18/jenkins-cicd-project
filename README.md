@@ -64,11 +64,18 @@ Poll SCM is configured to check GitHub for changes every five minutes.
 
 Successfully implemented an automated pipeline that builds, tests, and deploys a Dockerized web application on AWS EC2.
 
+## Project Screenshots
+
+### Jenkins Pipeline
+![Jenkins Pipeline](screenshots/jenkins-pipeline.png)
+
+### Docker Container
+![Docker Container](screenshots/docker-container.png)
+
+### Deployed Application
+![Deployed Website](screenshots/deployed-website.png)
+
 ## Author
-
-Siddarth Pyati
-
-GitHub: https://github.com/siddarthpyati99-vk18
 
 Siddarth Pyati
 
