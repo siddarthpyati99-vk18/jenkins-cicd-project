@@ -29,6 +29,14 @@ pipeline {
         echo 'Docker Image build Successfully!'
       }
     }
+    stage('Deploying Container'){
+      steps {
+        echo 'Deploying application container...'
+
+        sh 'docker rm -f jenkins-cicd-web 2>/dev/null || true'
+
+        sh  'docker run -d --restart unless-stopped --name jenkins-cicd-web  -p 8084:80 ${IMAGE_NAME}:${IMAGE_TAG}'
+        echo 'Application container Deployed'
   }
   post {
     success {
