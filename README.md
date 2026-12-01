@@ -67,7 +67,7 @@ Successfully implemented an automated pipeline that builds, tests, and deploys a
 ## Project Screenshots
 
 ### Jenkins Pipeline
-![Jenkins Pipeline](screenshots/jenkins-pipeline.png)
+![Jenkins Pipeline](screenshots/jenkins-console-output.png)
 
 ### Docker Container
 ![Docker Container](screenshots/docker-container.png)
