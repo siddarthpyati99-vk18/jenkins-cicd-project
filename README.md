@@ -70,7 +70,7 @@ Successfully implemented an automated pipeline that builds, tests, and deploys a
 ![Jenkins Pipeline](screenshots/jenkins-console-output.png)
 
 ### Jenkins Pipeline Stages
-![Jenkins Pipeline Stages](screenshots/cid-cd project steps(stages).png)
+![Jenkins Pipeline Stages](screenshots/cid-cd-project-steps(stages).png)
 
 ### Docker Container
 ![Docker Container](screenshots/docker-container.png)
