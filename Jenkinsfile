@@ -38,6 +38,8 @@ pipeline {
         sh  'docker run -d --restart unless-stopped --name jenkins-cicd-web  -p 8084:80 ${IMAGE_NAME}:${IMAGE_TAG}'
         echo 'Application container Deployed'
   }
+ }
+}
   post {
     success {
       echo 'Docker CI Pipeline completed successfully'
